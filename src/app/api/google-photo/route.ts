@@ -16,6 +16,10 @@ export async function GET(req: Request) {
         return createMockPhotoSvgResponse(photoRef);
     }
 
+    if (!apiKey) {
+        return NextResponse.json({ error: "Google Maps API key not configured" }, { status: 404 });
+    }
+
     const googleUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=${maxWidth}&photo_reference=${photoRef}&key=${apiKey}`;
 
     const response = await fetch(googleUrl, {
