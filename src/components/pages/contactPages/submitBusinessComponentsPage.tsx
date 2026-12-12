@@ -3,8 +3,17 @@ import HeroSection from "./heroSection";
 import { submitBusinessContents } from "@/contents/submitBusiness";
 import SubmitBusinessForm from "@/components/forms/submitBusinessForm";
 import BodySectionComponents from "./bodySectionComponents";
+import { DirectoryOption } from "@/lib/directoryOptions";
 
-export default function SubmitBusinessComponentsPage() {
+type SubmitBusinessComponentsPageProps = {
+    locations?: readonly DirectoryOption[];
+    categories?: readonly DirectoryOption[];
+};
+
+export default function SubmitBusinessComponentsPage({
+    locations,
+    categories,
+}: SubmitBusinessComponentsPageProps) {
     return (
         <main>
             <HeroSection
@@ -13,7 +22,7 @@ export default function SubmitBusinessComponentsPage() {
                 pageParagraph={submitBusinessContents.pageParagraph}
             />
             <BodySectionComponents>
-                <SubmitBusinessForm />
+                <SubmitBusinessForm locations={locations} categories={categories} />
             </BodySectionComponents>
         </main>
     );

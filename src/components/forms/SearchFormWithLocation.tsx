@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { customBusinessLocationType } from "@/sanity/lib/customTypes/businessLocation";
+import { normalizeLocations } from "@/lib/directoryOptions";
 import { createSearchSchema } from "./createSearchSchema";
 import { Search } from "lucide-react";
 
@@ -15,10 +16,12 @@ export default function SearchFormWithLocation({
     const [location, setLocation] = useState("");
     const [error, setError] = useState<string | null>(null);
 
+    const locationOptions = normalizeLocations(locations);
+
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
 
-        const schema = createSearchSchema(locations);
+        const schema = createSearchSchema(locationOptions);
         const parseResult = schema.safeParse({ businessName, location });
 
         if (!parseResult.success) {
@@ -60,10 +63,10 @@ export default function SearchFormWithLocation({
                         <option value="" className="text-black font-semibold">
                             All Locations
                         </option>
-                        {locations.map((loc) => (
+                        {locationOptions.map((loc) => (
                             <option
-                                key={loc._id}
-                                value={loc.slug}
+                                key={loc.value}
+                                value={loc.value}
                                 className="text-black font-semibold"
                             >
                                 {loc.title}

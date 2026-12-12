@@ -27,6 +27,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import Link from "next/link";
 import FormConfirmation from "../layouts/formConfirmation";
+import {
+    DirectoryOption,
+    FALLBACK_BUSINESS_CATEGORIES,
+    FALLBACK_LAGOS_LOCATIONS,
+} from "@/lib/directoryOptions";
 
 const formSchema = z.object({
     firstName: z.string().min(1, "First name is required"),
@@ -64,7 +69,15 @@ const formSchema = z.object({
 
 const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!;
 
-export default function SubmitBusinessForm() {
+type SubmitBusinessFormProps = {
+    locations?: readonly DirectoryOption[];
+    categories?: readonly DirectoryOption[];
+};
+
+export default function SubmitBusinessForm({
+    locations = FALLBACK_LAGOS_LOCATIONS,
+    categories = FALLBACK_BUSINESS_CATEGORIES,
+}: SubmitBusinessFormProps) {
     const [status, setStatus] = useState<"idle" | "submitting" | "submitted">("idle");
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -141,57 +154,6 @@ export default function SubmitBusinessForm() {
         }
     }
 
-    const locations = [
-        { value: "abule-egba", title: "Abule Egba" },
-        { value: "agege", title: "Agege" },
-        { value: "ajah", title: "Ajah" },
-        { value: "ajegunle", title: "Ajegunle" },
-        { value: "alimosho", title: "Alimosho" },
-        { value: "amuwo-odofin", title: "Amuwo-Odofin" },
-        { value: "apapa", title: "Apapa" },
-        { value: "banana-island", title: "Banana Island" },
-        { value: "bariga", title: "Bariga" },
-        { value: "chevron", title: "Chevron" },
-        { value: "cms", title: "CMS" },
-        { value: "eko-atlantic", title: "Eko Atlantic" },
-        { value: "ebute-metta", title: "Ebute Metta" },
-        { value: "egbeda", title: "Egbeda" },
-        { value: "festac-town", title: "Festac Town" },
-        { value: "gbagada", title: "Gbagada" },
-        { value: "ibeju-lekki", title: "Ibeju Lekki" },
-        { value: "ikeja", title: "Ikeja" },
-        { value: "ikoyi", title: "Ikoyi" },
-        { value: "ikorodu", title: "Ikorodu" },
-        { value: "ikotun", title: "Ikotun" },
-        { value: "isale-eko", title: "Isale Eko" },
-        { value: "ketu", title: "Ketu" },
-        { value: "lekki-phase-1", title: "Lekki Phase 1" },
-        { value: "maryland", title: "Maryland" },
-        { value: "mushin", title: "Mushin" },
-        { value: "ojota", title: "Ojota" },
-        { value: "ojo", title: "Ojo" },
-        { value: "oshodi", title: "Oshodi" },
-        { value: "oworonshoki", title: "Oworonshoki" },
-        { value: "shomolu", title: "Shomolu" },
-        { value: "surulere", title: "Surulere" },
-        { value: "victoria-island", title: "Victoria Island" },
-        { value: "yaba", title: "Yaba" },
-    ];
-
-    const categories = [
-        "Air conditioning services",
-        "Cleaners",
-        "P.O.P makers",
-        "Tailers",
-        "Interior decors",
-        "Carpenters",
-        "Security provider and installation services",
-        "Electricians",
-        "Plumbers",
-        "Landscaping services",
-        "Painters",
-    ];
-
     if (status === "submitted") {
         return <FormConfirmation title="Business Submitted!" />;
     }
@@ -260,7 +222,7 @@ export default function SubmitBusinessForm() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Business Location</FormLabel>
-                                <Select onValueChange={field.onChange}>
+                                <Select onValueChange={field.onChange} value={field.value}>
                                     <FormControl>
                                         <SelectTrigger className="text-xs w-full rounded-[4px] border-2 placeholder:text-xs focus-visible:ring-[0px]">
                                             <SelectValue placeholder="Select location" />
@@ -285,7 +247,7 @@ export default function SubmitBusinessForm() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Business Category</FormLabel>
-                                <Select onValueChange={field.onChange}>
+                                <Select onValueChange={field.onChange} value={field.value}>
                                     <FormControl>
                                         <SelectTrigger className="text-xs w-full rounded-[4px] border-2 placeholder:text-xs focus-visible:ring-[0px]">
                                             <SelectValue placeholder="Select category" />
@@ -293,8 +255,8 @@ export default function SubmitBusinessForm() {
                                     </FormControl>
                                     <SelectContent>
                                         {categories.map((cat) => (
-                                            <SelectItem key={cat} value={cat}>
-                                                {cat}
+                                            <SelectItem key={cat.value} value={cat.value}>
+                                                {cat.title}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>

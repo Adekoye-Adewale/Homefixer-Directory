@@ -20,7 +20,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { lagosLocations } from "./formTypes";
+import { DirectoryOption, FALLBACK_LAGOS_LOCATIONS } from "@/lib/directoryOptions";
 
 const searchFormSchema = z.object({
     businessName: z.string().min(2, {
@@ -33,7 +33,11 @@ const searchFormSchema = z.object({
 
 type SearchFormValues = z.infer<typeof searchFormSchema>;
 
-export default function SearchwithLocation() {
+export default function SearchwithLocation({
+    locations = FALLBACK_LAGOS_LOCATIONS,
+}: {
+    locations?: readonly DirectoryOption[];
+}) {
     const form = useForm<SearchFormValues>({
         resolver: zodResolver(searchFormSchema),
         defaultValues: {
@@ -91,7 +95,7 @@ export default function SearchwithLocation() {
                                             />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            {lagosLocations.map((location) => (
+                                            {locations.map((location) => (
                                                 <SelectItem
                                                     key={location.value}
                                                     value={location.value}
