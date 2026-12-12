@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { supabase } from "@/supabase/client";
-import redisRateLimit from "@/lib/rate-limit-redis";
+import checkRateLimit from "@/lib/rateLimit";
 import { GoogleAuth } from "google-auth-library";
 import { isMockGoogleEnabled } from "@/lib/googleDevMock";
 import { Resend } from "resend";
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
         }
 
         // 2. rate limit
-        const rl = await redisRateLimit(ip, 10, 60);
+        const rl = await checkRateLimit(ip, 10, 60);
 
         if (!rl.ok) {
             return NextResponse.json({ error: "Too many requests" }, { status: 429 });

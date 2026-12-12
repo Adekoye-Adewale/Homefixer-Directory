@@ -1,4 +1,4 @@
-import { redis } from "@/lib/redis";
+import { getCache, setCache } from "@/lib/cache";
 import { getMockBusinessGoogleInfo, isMockGoogleEnabled } from "@/lib/googleDevMock";
 
 const apiKey = process.env.GOOGLE_MAPS_API_KEY!;
@@ -14,14 +14,14 @@ export async function GET(req: Request) {
 
     // Cache key
     const cacheKey = `business-google-info:${businessName}:${locationTitle}`;
-    const cached = await redis.get(cacheKey);
+    const cached = await getCache<Record<string, unknown>>(cacheKey);
     if (cached) {
         return new Response(JSON.stringify(cached), { status: 200 });
     }
 
     if (isMockGoogleEnabled()) {
         const mockResult = getMockBusinessGoogleInfo(businessName, locationTitle);
-        await redis.set(cacheKey, mockResult, { ex: 60 * 60 }).catch(() => {});
+        await setCache(cacheKey, mockResult, 60 * 60).catch(() => {});
         return new Response(JSON.stringify(mockResult), { status: 200 });
     }
 
@@ -85,8 +85,8 @@ export async function GET(req: Request) {
             },
         };
 
-        // Save in Upstash KV
-        await redis.set(cacheKey, mergedResult, { ex: 60 * 60 * 24 * 14 });
+        // Save in Supabase cache (14 days)
+        await setCache(cacheKey, mergedResult, 60 * 60 * 24 * 14);
 
         return new Response(JSON.stringify(mergedResult), { status: 200 });
     } catch (err) {

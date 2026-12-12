@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { redis } from "@/lib/redis";
+import { deleteCache, getCache, setCache } from "@/lib/cache";
 import { getMockCoordinates, isMockGoogleEnabled } from "@/lib/googleDevMock";
 
 // 30 days cache
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 
         const cacheKey = normalizeKey(address);
 
-        const cachedRaw = await redis.get(cacheKey);
+        const cachedRaw = await getCache<unknown>(cacheKey);
 
         if (cachedRaw) {
             if (typeof cachedRaw === "string") {
@@ -33,7 +33,7 @@ export async function GET(req: Request) {
                         parseErr
                     );
                     try {
-                        await redis.del(cacheKey);
+                        await deleteCache(cacheKey);
                     } catch (delErr) {
                         console.warn("Failed to delete corrupted cache key", delErr);
                     }
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
                     console.warn(
                         `Unparseable cached value type=${typeof cachedRaw} for ${cacheKey}. Deleting.`
                     );
-                    await redis.del(cacheKey).catch(() => {});
+                    await deleteCache(cacheKey).catch(() => {});
                 }
             }
         }
@@ -56,7 +56,7 @@ export async function GET(req: Request) {
         if (isMockGoogleEnabled()) {
             const { lat, lng } = getMockCoordinates(address);
             const coords = { lat, lon: lng };
-            await redis.set(cacheKey, JSON.stringify(coords), { ex: CACHE_TTL }).catch(() => {});
+            await setCache(cacheKey, coords, CACHE_TTL).catch(() => {});
             return NextResponse.json(coords);
         }
 
@@ -97,7 +97,7 @@ export async function GET(req: Request) {
         const loc = body.results[0].geometry.location;
         const coords = { lat: loc.lat, lon: loc.lng };
 
-        await redis.set(cacheKey, JSON.stringify(coords), { ex: CACHE_TTL });
+        await setCache(cacheKey, coords, CACHE_TTL);
 
         return NextResponse.json(coords);
     } catch (err) {
