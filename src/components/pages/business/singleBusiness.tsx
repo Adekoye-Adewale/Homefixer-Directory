@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import ShareButton from "@/components/layouts/shareButton";
+import BusinessCoverImage from "@/components/businessList/businessCoverImage";
 import SingleBusinessMapGoogle from "@/components/mapsComponents/singleBusinessMapGoogle";
 import SingleBusinessPageRatingSection from "./singleBusinessPageRatingSection";
 import { Globe, Mail, Phone, SquareArrowOutUpRight } from "lucide-react";
@@ -18,6 +19,7 @@ type ConatctProps = {
     businessPhoneNumber?: string;
     businessEmail?: string;
     businessWebsite?: string;
+    coordinates?: { lat: number; lng: number } | null;
 };
 
 export default function SingleBusinessPageComponent({
@@ -31,26 +33,32 @@ export default function SingleBusinessPageComponent({
 }) {
     return (
         <main>
-            <section className="flex justify-center items-center py-24 md:py-32 px-2.5 md:px-5 relative overflow-clip min-h-96 max-h-[500px] h-full z-[1]">
-                <Image
-                    src={
-                        galleryImages?.[0] || biz?.coverImage.url || "/lagoshomefixer-hero-img.webp"
-                    }
+            <section className="flex justify-center items-center py-24 md:py-32 px-2.5 md:px-5 relative overflow-clip min-h-96 max-h-[500px] h-full bg-zinc-900 z-[1]">
+                <BusinessCoverImage
+                    key={biz._id}
+                    googleImageUrl={galleryImages?.[0]}
+                    sanityImageUrl={biz?.coverImage?.url}
+                    fallbackUrl="/lagoshomefixer-hero-img.webp"
                     alt={`${biz?.businessName} cover image` || "Lagos Home Fixers"}
-                    width={1000}
+                    width={1400}
                     height={758}
-                    className="absolute inset-0 size-full object-cover brightness-10"
+                    priority
+                    className="absolute inset-0 size-full object-cover"
+                />
+                <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/55 to-black/40"
+                    aria-hidden="true"
                 />
                 <div className="container relative mx-auto">
                     <div className="flex flex-col mx-auto md:flex-row items-end justify-between gap-5">
                         <div className="mx-auto md:mx-0">
                             <div className="mb-5">
                                 <Image
-                                    src={biz.businessLogo.url}
+                                    src={biz?.businessLogo?.url || "/profile-img.png"}
                                     alt={`${biz?.businessName} logo image` || "Lagos Home Fixers"}
                                     width={1000}
                                     height={758}
-                                    className="mx-auto md:mx-0 size-32 object-cover rounded-full"
+                                    className="mx-auto md:mx-0 size-32 object-cover rounded-full bg-white"
                                 />
                             </div>
                             <div className="text-center md:text-left md:max-w-80 space-y-2.5">
@@ -122,8 +130,12 @@ export default function SingleBusinessPageComponent({
                         <Contact
                             businessName={biz.businessName}
                             businessAddress={
-                                info?.formatted_address || "Business address not available."
+                                info?.formatted_address ||
+                                biz?.businessAddress ||
+                                biz?.location?.title ||
+                                undefined
                             }
+                            coordinates={info?.geometry?.location ?? null}
                             businessEmail={biz?.businessEmail || undefined}
                             businessPhoneNumber={biz?.businessPhoneNumber || undefined}
                             businessWebsite={biz?.businessWebsite || undefined}
@@ -185,6 +197,7 @@ const Contact = ({
     businessPhoneNumber,
     businessWebsite,
     businessEmail,
+    coordinates,
 }: ConatctProps) => {
     return (
         <div className="col-span-1 border border-sm border-gray-300 rounded-sm p-5 space-y-2.5">
@@ -193,6 +206,7 @@ const Contact = ({
                 <SingleBusinessMapGoogle
                     businessAddress={businessAddress || "Lagos Island, Lagos, Nigeria."}
                     businessName={businessName || "Business Name"}
+                    coordinates={coordinates}
                 />
                 {businessAddress && (
                     <a

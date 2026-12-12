@@ -8,6 +8,7 @@ import { BusinessData } from "@/lib/getBusinessGoogleInfo";
 import { Badge } from "@/components/ui/badge";
 import { linkRefer } from "@/contents/constants";
 import { getGooglePlacePhotoUrl } from "@/lib/getGooglePlacePhotoUrl";
+import BusinessCoverImage from "./businessCoverImage";
 
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!;
 
@@ -57,15 +58,18 @@ export default function MainBusinessCard({
 
     return (
         <div
-            className="grid content-end  w-full p-2.5 pt-5 md:p-5 relative rounded border border-solid overflow-hidden group"
+            className="grid content-end w-full p-2.5 pt-5 md:p-5 relative rounded border border-solid overflow-hidden group bg-zinc-900"
             key={_id}
         >
-            <Image
-                src={galleryImage?.[0] || coverImage?.url || "/cover-image.webp"}
+            <BusinessCoverImage
+                key={_id}
+                googleImageUrl={galleryImage?.[0]}
+                sanityImageUrl={coverImage?.url}
+                fallbackUrl="/cover-image.webp"
                 alt={`${businessName} cover image`}
                 width={350}
                 height={230}
-                className="absolute inset-0 size-full object-cover brightness-10 md:brightness-20 transition-all duration-300 group-hover:brightness-5"
+                className="absolute inset-0 size-full object-cover brightness-35 md:brightness-45 transition-all duration-300 group-hover:brightness-25"
             />
             <div className="relative flex flex-col space-y-3">
                 <Image
