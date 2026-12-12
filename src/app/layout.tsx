@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import HeaderNav from "@/components/header";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { getAllBusinessesCategory } from "@/sanity/lib/client";
+import { getCategoryOptions } from "@/lib/directoryOptions";
 import SiteFooter from "@/components/footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -26,12 +26,11 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const allCategoryRaw = await getAllBusinessesCategory();
-    const allCategory =
-        allCategoryRaw?.map((cat) => ({
-            ...cat,
-            slug: cat.slug ?? "",
-        })) ?? [];
+    const allCategoryRaw = await getCategoryOptions();
+    const allCategory = allCategoryRaw.map((cat) => ({
+        title: cat.title,
+        slug: cat.value,
+    }));
 
     return (
         <html lang="en">

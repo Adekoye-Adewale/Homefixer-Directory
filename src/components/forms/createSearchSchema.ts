@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { customBusinessLocationType } from "@/sanity/lib/customTypes/businessLocation";
+import { DirectoryOption } from "@/lib/directoryOptions";
 
-export const createSearchSchema = (locations: customBusinessLocationType[]) => {
+export const createSearchSchema = (locations: readonly DirectoryOption[]) => {
     return z.object({
         businessName: z
             .string()
@@ -11,6 +11,6 @@ export const createSearchSchema = (locations: customBusinessLocationType[]) => {
             .optional()
             .or(z.literal("")),
 
-        location: z.enum(["", ...locations.map((loc) => loc.slug as string)]).optional(),
+        location: z.enum(["", ...locations.map((loc) => loc.value)]).optional(),
     });
 };

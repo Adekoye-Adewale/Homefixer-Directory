@@ -11,10 +11,7 @@ import {
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import {
-    contactMenuItems,
-    // exploreMenuItems
-} from "@/contents/menu";
+import { contactMenuItems } from "@/contents/menu";
 import { MenuLink } from "./menuTypes";
 
 type MenuItemProps = {

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { MenuIcon } from "lucide-react";
 import { MenuLink } from "./menuTypes";
-import { mobileMenuNavLists } from "@/contents/menu";
+import { contactMenuItems, whoWeAreMenuItems } from "@/contents/menu";
 import SubmitYourBizBtn from "../buttons/submitYourBizBtn";
 
 type NavProps = {
@@ -18,25 +18,50 @@ type NavProps = {
     MenuItems: MenuLink[];
 };
 
-export default function MobileMenu() {
+type MobileMenuProps = {
+    exploreMenuItems: MenuLink[];
+};
+
+export default function MobileMenu({ exploreMenuItems }: MobileMenuProps) {
     return (
         <Sheet>
             <SheetTrigger asChild>
                 <MenuIcon />
             </SheetTrigger>
             <SheetContent>
-                <MenuAccordion />
+                <MenuAccordion exploreMenuItems={exploreMenuItems} />
             </SheetContent>
         </Sheet>
     );
 }
 
-const MenuAccordion = () => {
+const MenuAccordion = ({ exploreMenuItems }: MobileMenuProps) => {
+    const navLists = [
+        {
+            value: "item-1",
+            title: "Who We Are",
+            MenuItem: whoWeAreMenuItems,
+        },
+        {
+            value: "item-2",
+            title: "Explore",
+            MenuItem: exploreMenuItems.map((item) => ({
+                title: item.title,
+                slug: `/category/${item.slug}`,
+            })),
+        },
+        {
+            value: "item-3",
+            title: "Contact",
+            MenuItem: contactMenuItems,
+        },
+    ];
+
     return (
         <div className="flex flex-col h-full justify-between py-10 px-5 overflow-y-auto">
             <div>
                 <Accordion type="single" collapsible className="w-full" defaultValue="item-1">
-                    {mobileMenuNavLists.map((list) => (
+                    {navLists.map((list) => (
                         <Navs
                             key={list.value}
                             value={list.value}

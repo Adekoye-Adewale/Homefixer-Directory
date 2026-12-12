@@ -27,7 +27,7 @@ export default function HeaderNav({ exploreMenuItems }: { exploreMenuItems: Menu
                 <div className="flex gap-2 items-center justify-between">
                     <SubmitYourBizBtn />
                     <div className="cursor-pointer flex md:hidden">
-                        <MobileMenu />
+                        <MobileMenu exploreMenuItems={exploreMenuItems} />
                     </div>
                 </div>
             </div>
