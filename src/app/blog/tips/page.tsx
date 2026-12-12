@@ -1,25 +1,24 @@
-import React from 'react'
-import BlogCategoryPage from '@/components/pages/blog/blogCategoryPage'
-import { Tips } from '@/contents/blogs'
-import { getAllBlogs, getAllBlogsCategory } from '@/sanity/lib/client'
+import React from "react";
+import BlogCategoryPage from "@/components/pages/blog/blogCategoryPage";
+import { Tips } from "@/contents/blogs";
+import { getAllBlogs, getAllBlogsCategory } from "@/sanity/lib/client";
 
 export default async function TipsPage() {
+    const posts = await getAllBlogs();
+    const categories = await getAllBlogsCategory();
 
-        const posts = await getAllBlogs()
-        const categories = await getAllBlogsCategory()
+    const tipsPosts = posts.filter((post) => post.category?.slug.current === "tips");
 
-        const tipsPosts = posts.filter(post => post.category?.slug.current === 'tips')
+    const featuredTipsPosts = tipsPosts.filter((post) => post.featured === true);
 
-        const featuredTipsPosts = tipsPosts.filter(post => post.featured === true)
-
-        return (
-                <>
-                        <BlogCategoryPage 
-                                {...Tips} 
-                                posts={tipsPosts}
-                                categories={categories}
-                                featuredBlogs={featuredTipsPosts}
-                        />
-                </>
-        )
+    return (
+        <>
+            <BlogCategoryPage
+                {...Tips}
+                posts={tipsPosts}
+                categories={categories}
+                featuredBlogs={featuredTipsPosts}
+            />
+        </>
+    );
 }

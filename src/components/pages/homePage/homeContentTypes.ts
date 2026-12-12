@@ -1,12 +1,12 @@
 export type cardProps = {
-        title: string
-        description: string
-        imgSrc: string
-}
+    title: string;
+    description: string;
+    imgSrc: string;
+};
 
 export type connectingBizCardProps = {
-        titleTop: string
-        titleBottom: string
-        description: string
-        link: string
-}
+    titleTop: string;
+    titleBottom: string;
+    description: string;
+    link: string;
+};
