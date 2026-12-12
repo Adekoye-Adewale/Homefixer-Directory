@@ -9,7 +9,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
-import { CircleEllipsis, Copy, Facebook, Linkedin, MessageCircle, Send, Share, Twitter } from "lucide-react"
+import { CircleEllipsis, Copy, MessageCircle, Send, Share } from "lucide-react"
+import { FacebookIcon, LinkedinIcon, TwitterIcon } from "@/components/icons/socialIcons"
 
 
 const getPageUrl = () =>
@@ -94,7 +95,7 @@ export default function ShareButton() {
                         <DropdownMenuTrigger asChild>
                                 <Button
                                         size="sm"
-                                        className="w-[120px] flex items-center justify-between gap-0.5 rounded-sm border border-[#ee9513] focus-visible:border-0 focus-visible:ring-0 bg-[#EE9513] text-black text-xs font-semibold transition-all duration-300 hover:text-[#533404] hover:bg-amber-100 cursor-pointer"
+                                        className="w-30 flex items-center justify-between gap-0.5 rounded-sm border border-[#ee9513] focus-visible:border-0 focus-visible:ring-0 bg-[#EE9513] text-black text-xs font-semibold transition-all duration-300 hover:text-[#533404] hover:bg-amber-100 cursor-pointer"
                                 >
                                         <span className="">
                                                 Share via
@@ -113,21 +114,21 @@ export default function ShareButton() {
                                                 onClick={() => handleShare("facebook")}
                                                 className="text-xs cursor-pointer hover:bg-gray-300  transition-all duration-300"
                                         >
-                                                <Facebook/>
+                                                <FacebookIcon/>
                                                 Facebook
                                         </DropdownMenuItem>
                                         <DropdownMenuItem 
                                                 onClick={() => handleShare("twitter")}
                                                 className="text-xs cursor-pointer hover:bg-gray-300  transition-all duration-300"
                                         >
-                                                <Twitter/>
+                                                <TwitterIcon/>
                                                 Twitter
                                         </DropdownMenuItem>
                                         <DropdownMenuItem 
                                                 onClick={() => handleShare("linkedin")} 
                                                 className="text-xs cursor-pointer hover:bg-gray-300  transition-all duration-300"
                                         >
-                                                <Linkedin/>
+                                                <LinkedinIcon/>
                                                 LinkedIn
                                         </DropdownMenuItem>
                                         <DropdownMenuItem 
