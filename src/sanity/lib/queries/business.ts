@@ -29,7 +29,7 @@ export const businessQuery = `*[_type == "business"]{
                 title,
                 slug
         }
-}`
+}`;
 
 export const businessBySlugQuery = `*[_type == 'business' && slug.current == $slug][0]{
         _id,
@@ -62,7 +62,7 @@ export const businessBySlugQuery = `*[_type == 'business' && slug.current == $sl
                 title,
                 slug
         }
-}`
+}`;
 
 export const businessByCategorySlugQuery = `*[_type == "business" && references(*[_type == "businessCategory" && slug.current == $slug][0]._id)]{
     _id,
@@ -95,7 +95,7 @@ export const businessByCategorySlugQuery = `*[_type == "business" && references(
       title,
       slug
     }
-  }`
+  }`;
 
 export const businessByLocationSlugQuery = `*[_type == "business" && references(*[_type == "businessLocation" && slug.current == $slug][0]._id)]{
     _id,
@@ -128,4 +128,4 @@ export const businessByLocationSlugQuery = `*[_type == "business" && references(
       title,
       slug
     }
-  }`
+  }`;

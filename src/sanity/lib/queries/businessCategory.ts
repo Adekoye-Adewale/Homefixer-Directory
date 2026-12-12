@@ -8,4 +8,4 @@ export const businessCategoryQuery = `*[_type == "businessCategory"]{
                 metadata { lqip, dimensions }
         },
         "businessCount": count(*[_type == "business" && references(^._id)])
-}`
+}`;

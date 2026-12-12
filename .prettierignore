@@ -1,0 +1,11 @@
+node_modules
+.next
+.sanity
+dist
+out
+build
+schema
+package-lock.json
+next-env.d.ts
+sanity.types.ts
+schema.json

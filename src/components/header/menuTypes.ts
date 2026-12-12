@@ -1,4 +1,4 @@
 export type MenuLink = {
-        title: string
-        slug: string
-}
+    title: string;
+    slug: string;
+};

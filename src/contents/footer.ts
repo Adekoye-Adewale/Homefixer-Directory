@@ -1,62 +1,61 @@
 interface FooterLinks {
-        id: number;
-        slug: string;
-        title: string;
+    id: number;
+    slug: string;
+    title: string;
 }
 
 export const footerCompanyLinks: FooterLinks[] = [
-        {
-                id: 1,
-                slug: '/about-lagos-home-fix',
-                title: 'About',
-        },
-        {
-                id: 2,
-                slug: '/how-it-works',
-                title: 'How it works',
-        },
-        {
-                id: 3,
-                slug: '/category',
-                title: 'Categories',
-        },
-        {
-                id: 4,
-                slug: '/locations',
-                title: 'Locations',
-        },
-        {
-                id: 5,
-                slug: '/blog',
-                title: 'Blog',
-        }
-]
+    {
+        id: 1,
+        slug: "/about-lagos-home-fix",
+        title: "About",
+    },
+    {
+        id: 2,
+        slug: "/how-it-works",
+        title: "How it works",
+    },
+    {
+        id: 3,
+        slug: "/category",
+        title: "Categories",
+    },
+    {
+        id: 4,
+        slug: "/locations",
+        title: "Locations",
+    },
+    {
+        id: 5,
+        slug: "/blog",
+        title: "Blog",
+    },
+];
 
 export const footerQuickLinks: FooterLinks[] = [
-        {
-                id: 1,
-                slug: '/submit-your-business',
-                title: 'Submit business',
-        },
-        {
-                id: 2,
-                slug: '/report-a-scam',
-                title: 'Report a business',
-        },
-        {
-                id: 3,
-                slug: '/make-enquire',
-                title: 'Make enquire',
-        },
-        {
-                id: 4,
-                slug: '/get-support',
-                title: 'Get support',
-        },
-        {
-                id: 5,
-                slug: '/partner-with-us',
-                title: 'Partner with us',
-        }
-]
-    
+    {
+        id: 1,
+        slug: "/submit-your-business",
+        title: "Submit business",
+    },
+    {
+        id: 2,
+        slug: "/report-a-scam",
+        title: "Report a business",
+    },
+    {
+        id: 3,
+        slug: "/make-enquire",
+        title: "Make enquire",
+    },
+    {
+        id: 4,
+        slug: "/get-support",
+        title: "Get support",
+    },
+    {
+        id: 5,
+        slug: "/partner-with-us",
+        title: "Partner with us",
+    },
+];

@@ -7,4 +7,4 @@ export const businessLocationQuery = `*[_type == "businessLocation"]{
                 metadata { lqip, dimensions }
         },
         "businessCount": count(*[_type == "business" && references(^._id)])
-}`
+}`;

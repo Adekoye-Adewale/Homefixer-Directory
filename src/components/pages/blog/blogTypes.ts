@@ -1,5 +1,5 @@
-import { customBlog } from "@/sanity/lib/customTypes/blog"
-import { customBlogCategoryType } from "@/sanity/lib/customTypes/blogCategory"
+import { customBlog } from "@/sanity/lib/customTypes/blog";
+import { customBlogCategoryType } from "@/sanity/lib/customTypes/blogCategory";
 
 // export type Blog = {
 //         id?: number
@@ -19,13 +19,13 @@ import { customBlogCategoryType } from "@/sanity/lib/customTypes/blogCategory"
 // }
 
 export type BlogListProps = {
-        blogs: customBlog[]
-}
+    blogs: customBlog[];
+};
 
 export type featuredBlogListProps = {
-        featuredBlogs: customBlog[]
-}
+    featuredBlogs: customBlog[];
+};
 
 export type CategoriesProps = {
-        categories?: customBlogCategoryType[]
-}
+    categories?: customBlogCategoryType[];
+};

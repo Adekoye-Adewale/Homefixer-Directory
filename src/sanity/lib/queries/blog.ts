@@ -14,7 +14,7 @@ export const blogQuery = `*[_type == "blog"]{
         },
         source,
         sourceLink,
-}`
+}`;
 
 export const blogBySlugQuery = `*[_type == 'blog' && slug.current == $slug][0]{
         _id,
@@ -32,7 +32,7 @@ export const blogBySlugQuery = `*[_type == 'blog' && slug.current == $slug][0]{
         },
         source,
         sourceLink,
-}`
+}`;
 
 export const blogCategoryQuery = `*[_type == "blogCategory"]{
         _id,
@@ -44,4 +44,4 @@ export const blogCategoryQuery = `*[_type == "blogCategory"]{
                 metadata { lqip, dimensions }
         },
         "blogCount": count(*[_type == "blog" && references(^._id)])
-}`
+}`;

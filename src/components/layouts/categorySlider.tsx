@@ -1,16 +1,16 @@
-'use client'
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation } from 'swiper/modules'
-import CategoryCard from '../category/categoryCard'
-import { customBusinessCategoryType } from '@/sanity/lib/customTypes/businessCategory'
-import 'swiper/css'
-import 'swiper/css/navigation'
+"use client";
+import React from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import CategoryCard from "../category/categoryCard";
+import { customBusinessCategoryType } from "@/sanity/lib/customTypes/businessCategory";
+import "swiper/css";
+import "swiper/css/navigation";
 
 type CategorySliderProps = {
-    slideContent: customBusinessCategoryType[]
-    className: string
-}
+    slideContent: customBusinessCategoryType[];
+    className: string;
+};
 
 export default function CategorySlider({ slideContent, className }: CategorySliderProps) {
     return (
@@ -21,9 +21,9 @@ export default function CategorySlider({ slideContent, className }: CategorySlid
             className={className}
             spaceBetween={20}
             breakpoints={{
-                0: { slidesPerView: 2 },      // mobile
-                640: { slidesPerView: 3 },    // tablets
-                1024: { slidesPerView: 4 },   // desktops
+                0: { slidesPerView: 2 }, // mobile
+                640: { slidesPerView: 3 }, // tablets
+                1024: { slidesPerView: 4 }, // desktops
             }}
         >
             {slideContent.map((slide) => (
@@ -37,5 +37,5 @@ export default function CategorySlider({ slideContent, className }: CategorySlid
                 </SwiperSlide>
             ))}
         </Swiper>
-    )
+    );
 }
